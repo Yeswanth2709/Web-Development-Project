@@ -223,6 +223,49 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 let userStoryCounter = 0;
 let requirements = [];
 
+// Toggle project dropdown based on radio button selection
+function toggleProjectDropdown() {
+  const existingProjectRadio = document.getElementById("existingProject");
+  const dropdown = document.getElementById("existingProjectDropdown");
+
+  if (existingProjectRadio.checked) {
+    dropdown.style.display = "block";
+    // Add smooth slide down animation
+    dropdown.style.opacity = "0";
+    dropdown.style.transform = "translateY(-10px)";
+
+    setTimeout(() => {
+      dropdown.style.transition = "all 0.3s ease";
+      dropdown.style.opacity = "1";
+      dropdown.style.transform = "translateY(0)";
+    }, 10);
+  } else {
+    dropdown.style.transition = "all 0.3s ease";
+    dropdown.style.opacity = "0";
+    dropdown.style.transform = "translateY(-10px)";
+
+    setTimeout(() => {
+      dropdown.style.display = "none";
+    }, 300);
+  }
+}
+
+// Helper function to get project name from value
+function getProjectName(projectValue) {
+  const projectMap = {
+    project1: "E-commerce Platform",
+    project2: "Customer Management System",
+    project3: "Inventory Management Tool",
+    project4: "Social Media Dashboard",
+    project5: "Learning Management System",
+    project6: "Task Management App",
+    project7: "Financial Tracking System",
+    project8: "Healthcare Portal",
+  };
+
+  return projectMap[projectValue] || projectValue;
+}
+
 // Add requirement function
 function addRequirement() {
   const requirementInput = document.querySelector(".requirement-input");
@@ -293,14 +336,28 @@ function createUserStory() {
     return;
   }
 
+  // Get project type and validate existing project selection
+  const projectType = document.querySelector(
+    'input[name="projectType"]:checked'
+  ).value;
+  let selectedProject = "";
+
+  if (projectType === "existing") {
+    selectedProject = document.getElementById("existingProjectSelect").value;
+    if (!selectedProject) {
+      showNotification("Please select an existing project.", "warning");
+      return;
+    }
+  }
+
   // Get project answers
   const answers = {
     objective: document.getElementById("question1").value.trim(),
     users: document.getElementById("question2").value.trim(),
     features: document.getElementById("question3").value.trim(),
     criteria: document.getElementById("question4").value.trim(),
-    projectType: document.querySelector('input[name="projectType"]:checked')
-      .value,
+    projectType: projectType,
+    selectedProject: selectedProject,
   };
 
   // Create accordion item
@@ -369,6 +426,13 @@ function addUserStoryToAccordion(id, userStory, requirementsList, answers) {
                 <span class="badge ${
                   answers.projectType === "new" ? "bg-success" : "bg-info"
                 }">${answers.projectType}</span>
+                ${
+                  answers.selectedProject
+                    ? `<div class="mt-1"><small class="text-muted">Selected Project:</small><br><span class="small fw-semibold">${getProjectName(
+                        answers.selectedProject
+                      )}</span></div>`
+                    : ""
+                }
               </div>
             </div>
           </div>

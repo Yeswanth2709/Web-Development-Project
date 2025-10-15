@@ -206,6 +206,7 @@
                           id="newProject"
                           value="new"
                           checked
+                          onchange="toggleProjectDropdown()"
                         />
                         <label class="form-check-label" for="newProject"
                           >New Project</label
@@ -218,10 +219,45 @@
                           name="projectType"
                           id="existingProject"
                           value="existing"
+                          onchange="toggleProjectDropdown()"
                         />
                         <label class="form-check-label" for="existingProject"
                           >Existing Project</label
                         >
+                      </div>
+                    </div>
+
+                    <!-- Dropdown for existing projects (initially hidden) -->
+                    <div
+                      id="existingProjectDropdown"
+                      class="mt-3"
+                      style="display: none"
+                    >
+                      <label for="existingProjectSelect" class="form-label"
+                        >Select Existing Project:</label
+                      >
+                      <select class="form-select" id="existingProjectSelect">
+                        <option value="">Choose an existing project...</option>
+                        <option value="project1">E-commerce Platform</option>
+                        <option value="project2">
+                          Customer Management System
+                        </option>
+                        <option value="project3">
+                          Inventory Management Tool
+                        </option>
+                        <option value="project4">Social Media Dashboard</option>
+                        <option value="project5">
+                          Learning Management System
+                        </option>
+                        <option value="project6">Task Management App</option>
+                        <option value="project7">
+                          Financial Tracking System
+                        </option>
+                        <option value="project8">Healthcare Portal</option>
+                      </select>
+                      <div class="form-text text-muted">
+                        <i class="bi bi-info-circle me-1"></i>Select from your
+                        existing projects to add new user stories.
                       </div>
                     </div>
                   </div>
